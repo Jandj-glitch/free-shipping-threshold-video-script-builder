@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free-Shipping Threshold Video Script Builder</title>
+<style>body{font-family:system-ui,Arial,sans-serif;max-width:860px;margin:32px auto;padding:0 18px;line-height:1.5;color:#17202a;background:#fffaf0}h1{line-height:1.15}label{display:block;margin:14px 0 4px;font-weight:650}input,select{width:100%;padding:10px;border:1px solid #999;border-radius:8px;box-sizing:border-box}button{padding:11px 18px;border:0;border-radius:8px;background:#111;color:#fff;cursor:pointer;margin:16px 8px 0 0}.card{background:#fff;border:1px solid #e3d9c6;border-radius:12px;padding:16px;margin:16px 0;white-space:pre-wrap}.cta{background:#17202a;color:#fff;border-radius:12px;padding:18px;margin:24px 0}.cta a{color:#ffd166}</style></head>
+<body>
+<h1>Free-Shipping Threshold Video Script Builder</h1>
+<p>Free original tool for small shops. Turn your free-shipping threshold into a short product video that helps shoppers add one sensible extra item — honestly, without fake urgency.</p>
+<label>Product</label><input id="product" value="handmade candle">
+<label>Product price</label><input id="price" type="number" step="0.01" value="24">
+<label>Free-shipping threshold</label><input id="threshold" type="number" step="0.01" value="35">
+<label>Currency symbol</label><input id="currency" value="$">
+<label>Tone</label><select id="tone"><option>deadpan</option><option>friendly</option><option>playful</option><option>premium</option></select>
+<button onclick="build()">Build my scripts</button>
+<div id="out"></div>
+<div class="cta"><strong>Want this made for your shop?</strong><br>Deadpan Chibi founding pricing, preview first: $3 trial video for the first 5 shops only, $5 design, five designs $8, video+design pack $9. Preview first — you see it before you pay.<br>Contact <a href="https://x.com/Johnsonjaebamy">@Johnsonjaebamy on X</a>.</div>
+<p><small>Original tool, MIT licensed. No data leaves your browser.</small></p>
+<script>
+function money(n,c){return c+(Math.round(n*100)/100).toFixed(2).replace(/\.00$/,'')}
+function build(){
+ const p=document.getElementById('product').value.trim()||'this product';
+ const price=parseFloat(document.getElementById('price').value)||0;
+ const th=parseFloat(document.getElementById('threshold').value)||0;
+ const c=document.getElementById('currency').value.trim()||'$';
+ const tone=document.getElementById('tone').value;
+ const gap=Math.max(0,th-price);
+ const gapText=gap>0?('add '+money(gap,c)+' more and shipping is free'):('it already ships free');
+ const open=tone==='deadpan'?'Shipping costs money. Shocking, I know.':tone==='premium'?'A small detail that makes ordering feel effortless.':tone==='playful'?'Plot twist: your cart is almost there!':'Good news — free shipping is closer than you think.';
+ const s15='15s SCRIPT\n0-3s: '+open+'\n3-9s: This '+p+' is '+money(price,c)+'. Free shipping starts at '+money(th,c)+'.\n9-15s: So '+gapText+'. One useful add-on beats paying for a box to travel.';
+ const s30='30s SCRIPT\n0-4s: '+open+'\n4-11s: Meet the '+p+' — '+money(price,c)+', shown up close, no filters doing charity work.\n11-20s: Our free-shipping threshold is '+money(th,c)+', so '+gapText+'.\n20-26s: Pick something you will actually use: a refill, a gift add-on, or a second for later.\n26-30s: Tap the product, check your cart total, and let shipping be the free part.';
+ const screen='ON-SCREEN TEXT\n'+p+' — '+money(price,c)+'\nFree shipping over '+money(th,c)+'\n'+(gap>0?('Only '+money(gap,c)+' away'):'Free shipping unlocked');
+ const caption='CAPTION\n'+p+' for '+money(price,c)+'. Free shipping starts at '+money(th,c)+' — '+gapText+'. No fake countdown, just maths. #SmallShop #ProductVideo';
+ const cta='CTA\nTap to shop the '+p+', add one useful extra if you are close to '+money(th,c)+', and confirm free shipping at checkout before you pay.';
+ const shots='SHOT LIST\n1. Hook close-up of the '+p+' with price text.\n2. Hand places it beside a simple threshold graphic: '+money(th,c)+'.\n3. Show one sensible add-on filling the '+money(gap,c)+' gap.\n4. Cart/checkout screen showing free shipping (hide personal details).\n5. End card: product, threshold, shop name.';
+ const parts=[s15,s30,screen,caption,cta,shots];
+ document.getElementById('out').innerHTML=parts.map((t,i)=>'<div class="card" id="part'+i+'">'+t.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</div><button onclick="copyPart('+i+')">Copy this section</button>').join('');
+}
+function copyPart(i){navigator.clipboard.writeText(document.getElementById('part'+i).innerText)}
+build();
+</script></body></html>
